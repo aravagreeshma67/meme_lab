@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meme Lab | AI Meme Caption Generator</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">meme lab<span>.</span> ✳</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#studio">Studio</a>
+        <a href="#results">Captions</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-label">✦ YOUR PERSONAL MEME STUDIO</div>
+
+    <h1>Your photo.<br>
+        <span>Our jokes.</span>
+    </h1>
+
+    <p>
+        Upload a picture, choose your humour,
+        and let the meme magic begin.
+    </p>
+
+    <a href="#studio" class="primary-btn">
+        Create a meme ✨
+    </a>
+
+</section>
+
+
+<section class="studio" id="studio">
+
+    <div class="section-heading">
+        <span>THE FUN PART STARTS HERE</span>
+        <h2>Let's make something funny.</h2>
+    </div>
+
+    <div class="workspace">
+
+        <div class="upload-card">
+
+            <h3>01. Upload your image</h3>
+
+            <label for="imageInput" class="upload-area">
+                <div class="upload-icon">＋</div>
+                <h4>Drop your image here</h4>
+                <p>or click to browse files</p>
+                <small>PNG, JPG, JPEG</small>
+            </label>
+
+            <input type="file" id="imageInput"
+                   accept="image/png,image/jpeg" hidden>
+
+            <img id="imagePreview"
+                 class="image-preview"
+                 alt="Uploaded image preview">
+
+        </div>
+
+
+        <div class="settings-card">
+
+            <h3>02. Choose your humour</h3>
+
+            <label for="styleSelect">
+                Caption personality
+            </label>
+
+            <select id="styleSelect">
+                <option value="Relatable">💗 Relatable</option>
+                <option value="Savage">🔥 Savage</option>
+                <option value="Random">🤪 Random</option>
+                <option value="Sarcastic">😏 Sarcastic</option>
+            </select>
+
+            <button id="generateBtn"
+                    class="primary-btn full-btn">
+                Generate captions ✨
+            </button>
+
+            <p id="status"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="results" id="results">
+
+    <div class="section-heading">
+        <span>THE AI HAS SPOKEN</span>
+        <h2>Your captions are ready!</h2>
+    </div>
+
+    <p id="description"></p>
+
+    <div id="captionList" class="caption-list"></div>
+
+</section>
+
+
+<section class="preview-section">
+
+    <div class="section-heading">
+        <span>YOUR MASTERPIECE</span>
+        <h2>Final meme preview</h2>
+    </div>
+
+    <div class="meme-card">
+        <canvas id="memeCanvas"></canvas>
+    </div>
+
+    <button id="downloadBtn" class="primary-btn">
+        Download your meme ↓
+    </button>
+
+</section>
+
+
+<footer>
+    Made with 💜 and a little bit of chaos.
+    <br>
+    Meme Lab © 2026
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
